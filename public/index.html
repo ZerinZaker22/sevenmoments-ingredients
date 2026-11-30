@@ -108,10 +108,13 @@
       rotate: -1.5deg;
       box-shadow: .045em .045em 0 var(--paper);
     }
+    .by-row { margin: clamp(24px, 2.6vw, 32px) 0 0; }
     .by {
-      display: inline-block;
-      margin: clamp(24px, 2.6vw, 32px) 0 0;
-      padding: 8px 18px 8px 20px;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 13px 5px 5px;
       border-radius: 999px;
       background: var(--paper);
       color: var(--navy);
@@ -119,7 +122,59 @@
       font-weight: 700;
       letter-spacing: .22em;
       text-transform: uppercase;
+      text-decoration: none;
+      overflow: hidden;
+      box-shadow: 0 0 0 var(--navy);
+      transition: translate .4s var(--ease-pop), box-shadow .4s var(--ease-pop), padding .4s var(--ease);
     }
+    .by::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .75) 50%, transparent 70%);
+      translate: -120% 0;
+      pointer-events: none;
+    }
+    .by-ig {
+      position: relative;
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--rose);
+      transition: rotate .55s var(--ease-pop), scale .55s var(--ease-pop);
+    }
+    .by-ig::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose) 10%, #7a3b74 55%, var(--navy) 100%);
+      opacity: 0;
+      transition: opacity .45s var(--ease);
+    }
+    .by-ig::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 50%;
+      border: 2px solid var(--rose);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .by-ig svg { position: relative; width: 16px; height: 16px; fill: none; stroke: var(--paper); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .by-ig .lens { fill: var(--paper); stroke: none; }
+    .by-arrow { display: grid; width: 0; opacity: 0; translate: -6px 0; transition: width .4s var(--ease), opacity .3s var(--ease), translate .4s var(--ease-pop); }
+    .by-arrow svg { width: 13px; height: 13px; fill: none; stroke: var(--navy); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .by:hover, .by:focus-visible { translate: 0 -2px; box-shadow: 3px 3px 0 var(--navy); }
+    .by:hover .by-ig, .by:focus-visible .by-ig { rotate: -12deg; scale: 1.08; }
+    .by:hover .by-ig::before, .by:focus-visible .by-ig::before { opacity: 1; }
+    .by:hover .by-arrow, .by:focus-visible .by-arrow { width: 13px; opacity: 1; translate: 0 0; }
+    .by:active { translate: 0 1px; box-shadow: 1px 1px 0 var(--navy); transition-duration: .1s; }
+    .by:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+    @media (hover: none) { .by-arrow { width: 13px; opacity: 1; translate: 0 0; } }
     .lede {
       margin: 22px 0 0;
       max-width: 27ch;
@@ -527,6 +582,7 @@
 
     /* ---------- motion ---------- */
     @keyframes spin { to { rotate: 360deg; } }
+    @keyframes ping { 0% { opacity: .55; scale: 1; } 45%, 100% { opacity: 0; scale: 1.7; } }
     @keyframes pulse { from { scale: .8; } to { scale: 1.08; } }
     @keyframes stripes { to { background-position: 40px 0; } }
     @keyframes marquee { to { translate: -50% 0; } }
@@ -546,6 +602,8 @@
       .box { animation: popSolid .7s .1s var(--ease-pop) backwards; }
       .squiggle path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .9s .4s var(--ease) forwards; }
       .by { animation: pop .6s .42s var(--ease-pop) backwards; }
+      .by:hover::after { translate: 120% 0; transition: translate .8s var(--ease); }
+      .by-ig::after { animation: ping 3.2s 1.6s var(--ease) infinite; }
       .lede { animation: rise .7s .2s var(--ease) backwards; }
       .chips li { animation: pop .55s var(--ease-pop) backwards; }
       .chips li:nth-child(1) { animation-delay: .5s; }
@@ -624,7 +682,13 @@
           <span class="line line-2">ingredient</span>
           <span class="line line-3"><span class="box">decoder</span></span>
         </h1>
-        <p class="by">by seven moments</p>
+        <p class="by-row">
+          <a class="by" href="https://www.instagram.com/svnmoments/" target="_blank" rel="noopener" aria-label="by seven moments, on Instagram (opens in a new tab)">
+            <span class="by-ig" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.9"/><circle class="lens" cx="17.1" cy="6.9" r="1.15"/></svg></span>
+            <span>by seven moments</span>
+            <span class="by-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+          </a>
+        </p>
         <p class="lede">You'll get a plain-English breakdown of what every ingredient does.</p>
         <ul class="chips" aria-label="What you can give it">
           <li><span class="chip-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></span>type a product</li>
